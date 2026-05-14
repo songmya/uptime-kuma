@@ -1,0 +1,19 @@
+services:
+  uptime-kuma:
+    build: .
+    image: ${IMAGE_NAME:-uptime-kuma-git:latest}
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - kuma-data:/app/data
+      - kuma-repo:/app/data-repo
+
+volumes:
+  kuma-data:
+  kuma-repo:
